@@ -85,20 +85,29 @@ Return ONLY the JSON object specified in the system message."""
     return data
 
 
-async def generate_outfit_image(image_prompt: str, session_id: str = "stylist-img") -> str:
-    """Generate a fashion image and return as base64 data URL."""
-    chat = LlmChat(
-        api_key=EMERGENT_LLM_KEY,
-        session_id=session_id,
-        system_message="You are a luxury fashion photographer.",
-    ).with_model("gemini", IMAGE_MODEL).with_params(modalities=["image", "text"])
+async def generate_outfit_image(image_prompt: str, session_id: str = "stylist-img", retries: int = 2) -> str:
+    """Generate a fashion image and return as base64 data URL. Retries on transient failures."""
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            chat = LlmChat(
+                api_key=EMERGENT_LLM_KEY,
+                session_id=f"{session_id}-{attempt}",
+                system_message="You are a luxury fashion photographer.",
+            ).with_model("gemini", IMAGE_MODEL).with_params(modalities=["image", "text"])
 
-    msg = UserMessage(text=image_prompt)
-    _text, images = await chat.send_message_multimodal_response(msg)
-    if not images:
-        raise ValueError("No image generated")
-    img = images[0]
-    return f"data:{img['mime_type']};base64,{img['data']}"
+            msg = UserMessage(text=image_prompt)
+            _text, images = await chat.send_message_multimodal_response(msg)
+            if not images:
+                raise ValueError("No image returned by model")
+            img = images[0]
+            data_url = f"data:{img['mime_type']};base64,{img['data']}"
+            logger.info(f"Image generated successfully on attempt {attempt + 1} (size={len(img['data'])} chars)")
+            return data_url
+        except Exception as e:
+            last_err = e
+            logger.warning(f"Image gen attempt {attempt + 1} failed: {e}")
+    raise RuntimeError(f"Image generation failed after {retries + 1} attempts: {last_err}")
 
 
 async def stylist_chat(session_id: str, history: list, user_message: str) -> str:

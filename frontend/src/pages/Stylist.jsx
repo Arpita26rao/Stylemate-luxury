@@ -67,7 +67,15 @@ export default function Stylist() {
         generate_image: true,
       });
       setResult(data);
-      toast.success("Your edit is ready");
+      if (data.image_data) {
+        toast.success("Your edit is ready");
+      } else if (data.image_error) {
+        toast.warning("Outfit ready — image render failed", {
+          description: "Tap 'Render image' on the card to try again.",
+        });
+      } else {
+        toast.success("Outfit ready");
+      }
       setTimeout(() => {
         document.getElementById("stylist-result")?.scrollIntoView({ behavior: "smooth" });
       }, 100);
@@ -206,12 +214,23 @@ export default function Stylist() {
             <div className="inline-flex items-center gap-3 text-[#7B5C9D]">
               <div className="w-2 h-2 rounded-full bg-[#9D84B7] animate-pulse" />
               <span className="text-xs uppercase tracking-[0.3em]">
-                Sketching silhouette · selecting fabric · rendering on model
+                Sketching silhouette · selecting fabric · rendering model
               </span>
             </div>
             <p className="mt-4 text-sm text-[#4A4553]">
-              This usually takes 15–30 seconds.
+              Composing your edit and rendering the photoshoot. This usually takes 30–60 seconds.
             </p>
+            <div className="mt-6 grid grid-cols-3 gap-2 max-w-lg mx-auto">
+              {["Writing the brief", "Choosing fabrics", "Rendering on model"].map((t, i) => (
+                <div
+                  key={t}
+                  className="text-[10px] uppercase tracking-[0.2em] text-[#9D84B7] py-2 border-t border-[#E8E2F0]"
+                  style={{ animation: `fadeUp 0.6s ${i * 200}ms both` }}
+                >
+                  {t}
+                </div>
+              ))}
+            </div>
           </div>
         )}
 

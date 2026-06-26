@@ -236,6 +236,65 @@ class TestStylist:
         items = r2.json()
         assert any(i["id"] == TestStylist.outfit_id for i in items)
 
+    # --- Image generation (new) ---
+    def test_recommend_returns_image_or_error_field(self, session, admin_auth):
+        """Recommend MUST include image_data + image_error fields (one may be null)."""
+        payload = {
+            "gender": "female", "age": 28, "body_type": "Athletic",
+            "skin_tone": "Medium", "occasion": "Office", "weather": "Summer",
+            "budget": "₹5,000 – ₹10,000", "favorite_colors": ["Lavender", "Ivory"],
+            "preferred_style": "Minimalist", "generate_image": True,
+        }
+        r = session.post(
+            f"{BASE_URL}/api/stylist/recommend",
+            json=payload, headers=admin_auth, timeout=180,
+        )
+        assert r.status_code == 200, r.text
+        data = r.json()
+        # Both fields must exist (even if image_data is None when image_error set)
+        assert "image_data" in data, "Response missing image_data field"
+        assert "image_error" in data, "Response missing image_error field"
+        # Mutually exclusive: success => image_data set, error => image_data null
+        if data["image_data"]:
+            assert data["image_data"].startswith("data:image/"), "image_data must be a data URL"
+            assert len(data["image_data"]) > 10000, f"image_data too short: {len(data['image_data'])}"
+            assert data["image_error"] is None
+            TestStylist.outfit_with_image_id = data["id"]
+        else:
+            # acceptable fallback: image gen failed but recommendation still returned
+            assert data["image_error"], "If image_data is null, image_error must be set"
+
+    def test_regenerate_image_endpoint(self, session, admin_auth):
+        """Regenerate-image endpoint should return updated outfit with new image_data."""
+        outfit_id = getattr(TestStylist, "outfit_with_image_id", None) or TestStylist.outfit_id
+        assert outfit_id, "No outfit_id available for regenerate test"
+        r = session.post(
+            f"{BASE_URL}/api/stylist/outfit/{outfit_id}/regenerate-image",
+            headers=admin_auth, timeout=180,
+        )
+        # 200 on success, 502 if image gen fails after retries
+        assert r.status_code in (200, 502), r.text
+        if r.status_code == 200:
+            data = r.json()
+            assert data.get("image_data"), "regenerate must set image_data on success"
+            assert data["image_data"].startswith("data:image/")
+            assert data.get("image_error") is None
+            assert data.get("id") == outfit_id
+
+    def test_regenerate_image_invalid_id(self, session, admin_auth):
+        """Regenerate with a non-existent (but valid ObjectId) returns 404."""
+        fake_id = "507f1f77bcf86cd799439011"
+        r = session.post(
+            f"{BASE_URL}/api/stylist/outfit/{fake_id}/regenerate-image",
+            headers=admin_auth,
+        )
+        assert r.status_code == 404, r.text
+
+    def test_regenerate_image_requires_auth(self, session):
+        outfit_id = getattr(TestStylist, "outfit_with_image_id", None) or TestStylist.outfit_id or "507f1f77bcf86cd799439011"
+        r = requests.post(f"{BASE_URL}/api/stylist/outfit/{outfit_id}/regenerate-image")
+        assert r.status_code == 401
+
 
 # ---------- Wardrobe ----------
 class TestWardrobe:
@@ -301,6 +360,7 @@ class TestProtected:
     @pytest.mark.parametrize("method,path,body", [
         ("PUT", "/api/users/me", {"name": "x"}),
         ("POST", "/api/stylist/recommend", {"gender": "x", "body_type": "x", "skin_tone": "x", "occasion": "x", "weather": "x", "budget": "x", "preferred_style": "x"}),
+        ("POST", "/api/stylist/outfit/507f1f77bcf86cd799439011/regenerate-image", None),
         ("GET", "/api/stylist/history", None),
         ("GET", "/api/stylist/saved", None),
         ("POST", "/api/wardrobe", {"name": "x", "category": "top", "color": "x", "image_data": "x"}),

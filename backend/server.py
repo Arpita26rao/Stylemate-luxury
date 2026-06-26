@@ -228,14 +228,15 @@ async def stylist_recommend(payload: StylistRequest, current_user: dict = Depend
         raise HTTPException(status_code=500, detail=f"AI stylist error: {str(e)}")
 
     image_data_url = None
+    image_error = None
     if payload.generate_image and recommendation.get("image_prompt"):
         try:
             image_data_url = await generate_outfit_image(
                 recommendation["image_prompt"], session_id=f"img-{current_user['id']}"
             )
-        except Exception:
+        except Exception as e:
             logger.exception("Image generation failed")
-            # Don't fail the whole call if image gen fails
+            image_error = str(e)
             image_data_url = None
 
     doc = {
@@ -243,6 +244,7 @@ async def stylist_recommend(payload: StylistRequest, current_user: dict = Depend
         "request": payload.model_dump(),
         "recommendation": recommendation,
         "image_data": image_data_url,
+        "image_error": image_error,
         "saved": False,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
@@ -250,6 +252,32 @@ async def stylist_recommend(payload: StylistRequest, current_user: dict = Depend
     doc["id"] = str(result.inserted_id)
     doc.pop("_id", None)
     return doc
+
+
+@api.post("/stylist/outfit/{outfit_id}/regenerate-image")
+async def regenerate_image(outfit_id: str, current_user: dict = Depends(get_current_user)):
+    """Retry image generation for an existing outfit (e.g., after a transient failure)."""
+    outfit = await db.outfits.find_one({"_id": ObjectId(outfit_id), "user_id": current_user["id"]})
+    if not outfit:
+        raise HTTPException(status_code=404, detail="Outfit not found")
+    image_prompt = (outfit.get("recommendation") or {}).get("image_prompt")
+    if not image_prompt:
+        raise HTTPException(status_code=400, detail="This outfit has no image prompt to regenerate from")
+    try:
+        image_data_url = await generate_outfit_image(
+            image_prompt, session_id=f"img-retry-{current_user['id']}-{outfit_id}"
+        )
+    except Exception as e:
+        logger.exception("Image regeneration failed")
+        raise HTTPException(status_code=502, detail=f"Image generation failed: {str(e)}")
+    await db.outfits.update_one(
+        {"_id": ObjectId(outfit_id)},
+        {"$set": {"image_data": image_data_url, "image_error": None}},
+    )
+    outfit["image_data"] = image_data_url
+    outfit["image_error"] = None
+    outfit["id"] = str(outfit.pop("_id"))
+    return outfit
 
 
 @api.get("/stylist/history")

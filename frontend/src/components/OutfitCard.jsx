@@ -1,11 +1,20 @@
-import { Heart, Trash2, Share2, Sparkles } from "lucide-react";
+import { Heart, Trash2, Share2, Sparkles, RefreshCw, ImageOff } from "lucide-react";
 import { toast } from "sonner";
-import api from "@/lib/api";
+import api, { formatApiErrorDetail } from "@/lib/api";
 import { useState } from "react";
+
+// Tasteful fallback if Gemini image gen fails. Soft lavender editorial photograph.
+const FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80";
 
 export default function OutfitCard({ outfit, onChange, compact = false }) {
   const [saving, setSaving] = useState(false);
+  const [regenerating, setRegenerating] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const [imgBroken, setImgBroken] = useState(false);
   const rec = outfit.recommendation || {};
+  const hasImage = !!outfit.image_data && !imgBroken;
+  const hasError = !outfit.image_data && !!outfit.image_error;
 
   const onSave = async () => {
     setSaving(true);
@@ -43,31 +52,105 @@ export default function OutfitCard({ outfit, onChange, compact = false }) {
     }
   };
 
+  const onRegenerate = async () => {
+    setRegenerating(true);
+    try {
+      const { data } = await api.post(`/stylist/outfit/${outfit.id}/regenerate-image`);
+      toast.success("Image rendered");
+      setImgBroken(false);
+      setImgLoaded(false);
+      onChange?.(data);
+    } catch (e) {
+      toast.error(formatApiErrorDetail(e.response?.data?.detail) || "Could not regenerate image");
+    } finally {
+      setRegenerating(false);
+    }
+  };
+
   return (
     <article
       data-testid="outfit-card"
       className="bg-white border border-[#E8E2F0] overflow-hidden group"
     >
       <div className="grid grid-cols-1 lg:grid-cols-2">
+        {/* IMAGE PANE */}
         <div className="relative overflow-hidden bg-[#F3EDF7] min-h-[380px] lg:min-h-[560px]">
-          {outfit.image_data ? (
-            <img
-              data-testid="outfit-image"
-              src={outfit.image_data}
-              alt={rec.outfit_name}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-105"
-            />
+          {hasImage ? (
+            <>
+              {!imgLoaded && (
+                <div data-testid="outfit-image-loading" className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#9D84B7] bg-[#F3EDF7]">
+                  <div className="w-2 h-2 rounded-full bg-[#9D84B7] animate-pulse" />
+                  <span className="text-xs uppercase tracking-[0.3em]">Loading image</span>
+                </div>
+              )}
+              <img
+                data-testid="outfit-image"
+                src={outfit.image_data}
+                alt={rec.outfit_name}
+                onLoad={() => setImgLoaded(true)}
+                onError={() => setImgBroken(true)}
+                className={`absolute inset-0 w-full h-full object-cover transition-all duration-[1500ms] ease-out group-hover:scale-105 ${
+                  imgLoaded ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            </>
           ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-[#9D84B7] gap-3">
-              <Sparkles size={28} />
-              <span className="text-xs uppercase tracking-[0.3em]">No image yet</span>
+            <>
+              {/* Fallback image */}
+              <img
+                data-testid="outfit-image-fallback"
+                src={FALLBACK_IMAGE}
+                alt="Outfit placeholder"
+                className="absolute inset-0 w-full h-full object-cover opacity-40"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#F3EDF7]/40 via-[#F3EDF7]/30 to-[#F3EDF7]/80" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
+                {hasError ? (
+                  <>
+                    <ImageOff size={28} className="text-[#7B5C9D]" />
+                    <div
+                      data-testid="outfit-image-error"
+                      className="mt-4 text-xs uppercase tracking-[0.3em] text-[#7B5C9D]"
+                    >
+                      Image render failed
+                    </div>
+                    <p className="mt-3 text-sm text-[#4A4553] max-w-xs">
+                      Our atelier&rsquo;s camera blinked. The outfit is ready — try the render again.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles size={28} className="text-[#7B5C9D]" />
+                    <div className="mt-4 text-xs uppercase tracking-[0.3em] text-[#7B5C9D]">
+                      Image rendering
+                    </div>
+                  </>
+                )}
+                {outfit.id && (
+                  <button
+                    data-testid="outfit-regenerate-btn"
+                    onClick={onRegenerate}
+                    disabled={regenerating}
+                    className="mt-6 inline-flex items-center gap-2 bg-[#1A1523] text-white px-5 py-3 text-xs uppercase tracking-[0.2em] hover:bg-[#7B5C9D] transition-colors disabled:opacity-50"
+                  >
+                    <RefreshCw
+                      size={14}
+                      className={regenerating ? "animate-spin" : ""}
+                    />
+                    {regenerating ? "Rendering…" : "Render image"}
+                  </button>
+                )}
+              </div>
+            </>
+          )}
+          {hasImage && (
+            <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-2 text-[10px] tracking-[0.25em] uppercase text-[#1A1523]">
+              Confidence · {rec.confidence_score || "—"}%
             </div>
           )}
-          <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-2 text-[10px] tracking-[0.25em] uppercase text-[#1A1523]">
-            Confidence · {rec.confidence_score || "—"}%
-          </div>
         </div>
 
+        {/* TEXT PANE */}
         <div className="p-8 sm:p-12 flex flex-col">
           <span className="text-[10px] tracking-[0.3em] uppercase text-[#9D84B7]">
             {(rec.primary_colors || [])[0] || "Edit"}
