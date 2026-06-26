@@ -298,7 +298,7 @@ async def stylist_history(current_user: dict = Depends(get_current_user)):
 
 @api.get("/stylist/saved")
 async def stylist_saved(current_user: dict = Depends(get_current_user)):
-    cursor = db.outfits.find({"user_id": current_user["id"], "saved": True}).sort("created_at", -1)
+    cursor = db.outfits.find({"user_id": current_user["id"], "saved": True}).sort("created_at", -1).limit(100)
     items = []
     async for doc in cursor:
         doc["id"] = str(doc.pop("_id"))
@@ -347,7 +347,7 @@ async def add_wardrobe_item(payload: WardrobeItemIn, current_user: dict = Depend
 
 @api.get("/wardrobe")
 async def list_wardrobe(current_user: dict = Depends(get_current_user)):
-    cursor = db.wardrobe.find({"user_id": current_user["id"]}).sort("created_at", -1)
+    cursor = db.wardrobe.find({"user_id": current_user["id"]}).sort("created_at", -1).limit(200)
     items = []
     async for doc in cursor:
         doc["id"] = str(doc.pop("_id"))
