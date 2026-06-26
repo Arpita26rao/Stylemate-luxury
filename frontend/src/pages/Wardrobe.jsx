@@ -77,7 +77,7 @@ export default function Wardrobe() {
     }
   };
 
-  const filtered = filter === "all" ? items : filter === "favorite" ? items.filter((it) => it.favorite) : items.filter((it) => it.category === filter);
+  const filtered = filter === "all" ? items : filter === "favorites" ? items.filter((it) => it.favorite) : items.filter((it) => it.category === filter);
 
   return (
     <div data-testid="wardrobe-page" className="min-h-screen bg-[#FAF9FC]">
@@ -169,7 +169,7 @@ export default function Wardrobe() {
         )}
 
         <div className="mt-10 flex flex-wrap gap-2">
-          {["all", "favorite", ...CATEGORIES].map((c) => (
+          {["all", "favorites", ...CATEGORIES].map((c) => (
             <button
               key={c}
               data-testid={`wardrobe-filter-${c}`}

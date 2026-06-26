@@ -105,12 +105,12 @@ export default function Dashboard() {
                 style={{ width: `${completion}%` }}
               />
             </div>
-            <p className="mt-4 text-sm text-[#4A4553]">
+            <p className="mt-5 text-sm text-[#4A4553] leading-relaxed">
               A complete profile makes every recommendation sharper.
             </p>
             <Link
               to="/profile"
-              className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#1A1523] hover:text-[#7B5C9D]"
+              className="mt-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#1A1523] hover:text-[#7B5C9D]"
             >
               Complete <ArrowUpRight size={12} />
             </Link>
@@ -119,9 +119,9 @@ export default function Dashboard() {
 
         {/* Stats row */}
         <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6">
-          <Stat label="Looks composed" value={history.length} icon={Sparkles} />
-          <Stat label="Saved outfits" value={saved.length} icon={Heart} />
-          <Stat label="Wardrobe items" value={wardrobe.length} icon={Shirt} />
+          <Stat label="Looks composed" value={loading ? "—" : history.length} icon={Sparkles} />
+          <Stat label="Saved outfits" value={loading ? "—" : saved.length} icon={Heart} />
+          <Stat label="Wardrobe items" value={loading ? "—" : wardrobe.length} icon={Shirt} />
           <Stat label="Favorite colors" value={(user?.profile?.favorite_colors || []).length} icon={Heart} />
         </div>
 
