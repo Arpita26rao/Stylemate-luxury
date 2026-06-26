@@ -1,134 +1,161 @@
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { Sparkles, ArrowRight, Star } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+
+const QUICK_CHIPS = [
+  { label: "Date", emoji: "❤️" },
+  { label: "Office", emoji: "💼" },
+  { label: "Wedding", emoji: "👰" },
+  { label: "Party", emoji: "🎉" },
+  { label: "College", emoji: "🎓" },
+  { label: "Travel", emoji: "✈️" },
+  { label: "Festival", emoji: "🪔" },
+  { label: "Gym", emoji: "💪" },
+  { label: "Casual", emoji: "👕" },
+];
 
 export const Hero = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const handlePrimary = () => navigate(user ? "/dashboard" : "/register");
-  const handleSecondary = () => {
-    document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" });
+  const goGenerate = (occasion) => {
+    const dest = user ? "/stylist" : "/register";
+    navigate(dest, { state: { occasion } });
   };
 
   return (
     <section
       data-testid="hero-section"
-      className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[#FAF9FC] overflow-hidden"
+      className="relative pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+      {/* Decorative gradient blobs */}
+      <div className="absolute -top-24 -left-24 w-96 h-96 bg-purple-200 rounded-full opacity-40 blur-3xl pointer-events-none" />
+      <div className="absolute -top-12 right-0 w-96 h-96 bg-pink-200 rounded-full opacity-40 blur-3xl pointer-events-none" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Copy */}
-          <div className="lg:col-span-7 relative z-10 animate-fade-up">
-            <div className="flex items-center gap-3 mb-8">
-              <span className="h-px w-12 bg-[#9D84B7]" />
-              <span
-                data-testid="hero-overline"
-                className="text-xs tracking-[0.3em] uppercase text-[#9D84B7] font-medium"
-              >
-                Atelier · Volume 01
-              </span>
+          <div className="lg:col-span-7 text-center lg:text-left animate-fade-up">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-xs sm:text-sm font-medium mb-6">
+              <Sparkles size={14} />
+              India&rsquo;s smartest AI fashion stylist
             </div>
+
             <h1
               data-testid="hero-title"
-              className="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-[88px] leading-[0.95] tracking-tight text-[#1A1523]"
+              className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-gray-900 leading-[1.1] tracking-tight"
             >
-              Your private
-              <br />
-              <em className="italic font-normal text-[#7B5C9D]">styliste</em>,
-              <br />
-              quietly intelligent.
+              Find Your Perfect Outfit{" "}
+              <span className="text-brand-gradient">with AI</span>
             </h1>
 
             <p
               data-testid="hero-description"
-              className="mt-10 max-w-xl text-base sm:text-lg leading-relaxed text-[#4A4553]"
+              className="mt-5 text-base sm:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0"
             >
-              StyleMate composes wardrobes the way a couturier sketches a
-              collection — considered, personal, and unmistakably yours. AI
-              that listens to your taste, your closet, and the room you walk
-              into.
+              Get personalized outfit recommendations based on occasion, weather, body type, skin tone and budget.
             </p>
 
-            <div className="mt-12 flex flex-col sm:flex-row gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
               <button
                 data-testid="hero-cta-primary"
-                onClick={handlePrimary}
-                className="group inline-flex items-center justify-center gap-3 bg-[#1A1523] text-white px-8 py-5 text-xs uppercase tracking-[0.25em] hover:bg-[#7B5C9D] transition-colors duration-500"
+                onClick={() => goGenerate()}
+                className="inline-flex items-center justify-center gap-2 bg-brand-gradient text-white font-semibold text-base px-8 py-4 rounded-full shadow-lg shadow-purple-200 hover:shadow-xl hover:shadow-purple-300 hover:-translate-y-0.5 transition-all"
               >
-                Begin Your Fitting
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
+                <Sparkles size={18} />
+                Generate Outfit
+                <ArrowRight size={18} />
               </button>
               <button
                 data-testid="hero-cta-secondary"
-                onClick={handleSecondary}
-                className="inline-flex items-center justify-center gap-3 bg-transparent text-[#1A1523] border border-[#1A1523]/20 px-8 py-5 text-xs uppercase tracking-[0.25em] hover:border-[#1A1523] transition-colors duration-500"
+                onClick={() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" })}
+                className="inline-flex items-center justify-center gap-2 bg-white text-gray-900 font-semibold text-base px-8 py-4 rounded-full border-2 border-purple-100 hover:border-purple-300 hover:bg-purple-50 transition-all"
               >
-                <Sparkles size={14} />
-                See How It Works
+                How it works
               </button>
             </div>
 
-            <div className="mt-16 grid grid-cols-3 gap-8 max-w-md">
-              {[
-                { value: "240k", label: "Looks composed" },
-                { value: "98%", label: "Style match" },
-                { value: "32", label: "Editor picks" },
-              ].map((s) => (
-                <div key={s.label} data-testid={`hero-stat-${s.label.toLowerCase().replace(/\s+/g, "-")}`}>
-                  <div className="font-serif text-3xl text-[#1A1523]">
-                    {s.value}
-                  </div>
-                  <div className="mt-2 text-xs uppercase tracking-[0.15em] text-[#4A4553]">
-                    {s.label}
-                  </div>
+            {/* Quick occasion chips */}
+            <div className="mt-10">
+              <div className="text-xs sm:text-sm text-gray-500 mb-3 font-medium">
+                Quick picks — what&rsquo;s the occasion?
+              </div>
+              <div className="flex flex-wrap gap-2 justify-center lg:justify-start" data-testid="hero-quick-chips">
+                {QUICK_CHIPS.map((c) => (
+                  <button
+                    key={c.label}
+                    data-testid={`hero-chip-${c.label.toLowerCase()}`}
+                    onClick={() => goGenerate(c.label)}
+                    className="inline-flex items-center gap-2 bg-white border-2 border-purple-100 hover:border-purple-400 hover:bg-purple-50 px-4 py-2 rounded-full text-sm font-medium text-gray-700 transition-all hover:-translate-y-0.5 hover:shadow-md hover:shadow-purple-100"
+                  >
+                    <span>{c.emoji}</span>
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Social proof */}
+            <div className="mt-10 flex items-center gap-6 justify-center lg:justify-start">
+              <div className="flex -space-x-3">
+                {[
+                  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop",
+                  "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop",
+                  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop",
+                  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop",
+                ].map((u, i) => (
+                  <img key={i} src={u} alt="" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
+                ))}
+              </div>
+              <div>
+                <div className="flex items-center gap-1 text-amber-500">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={14} fill="currentColor" />
+                  ))}
                 </div>
-              ))}
+                <div className="text-xs sm:text-sm text-gray-600 mt-1">
+                  <span className="font-semibold text-gray-900">50,000+</span> outfits styled this month
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Image */}
+          {/* Visual */}
           <div className="lg:col-span-5 relative animate-fade-up animate-delay-200">
             <div className="relative">
-              <div className="absolute -top-6 -left-6 w-32 h-32 border border-[#9D84B7]/40" />
-              <div className="relative overflow-hidden">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-purple-200">
                 <img
                   data-testid="hero-image"
-                  src="https://images.pexels.com/photos/1066171/pexels-photo-1066171.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=720"
-                  alt="StyleMate model editorial"
-                  className="w-full h-[520px] lg:h-[640px] object-cover transition-transform duration-[1500ms] ease-out hover:scale-[1.04]"
+                  src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80"
+                  alt="StyleMate AI fashion"
+                  className="w-full h-[420px] sm:h-[520px] object-cover"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-purple-900/30 via-transparent to-transparent" />
               </div>
-              <div className="absolute -bottom-8 -right-4 bg-white px-6 py-5 border border-[#E8E2F0] max-w-[230px]">
-                <div className="text-[10px] tracking-[0.25em] uppercase text-[#9D84B7] mb-2">
-                  Today&rsquo;s Edit
+
+              {/* Floating cards */}
+              <div className="hidden sm:block absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl shadow-purple-200 px-5 py-4 animate-float">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-400 to-pink-500 flex items-center justify-center text-xl">
+                    ✨
+                  </div>
+                  <div>
+                    <div className="font-semibold text-sm text-gray-900">Outfit Ready!</div>
+                    <div className="text-xs text-gray-500">94% match score</div>
+                  </div>
                 </div>
-                <div className="font-serif text-base text-[#1A1523] leading-snug">
-                  Cashmere, oxblood, and a touch of rain.
+              </div>
+
+              <div className="hidden sm:flex absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl shadow-purple-200 px-5 py-4 items-center gap-3 animate-float" style={{ animationDelay: "1s" }}>
+                <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
+                  <Sparkles size={18} className="text-purple-600" />
+                </div>
+                <div>
+                  <div className="font-semibold text-sm text-gray-900">AI Stylist</div>
+                  <div className="text-xs text-gray-500">Powered by Gemini</div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Marquee trust row */}
-        <div className="mt-28 pt-10 border-t border-[#E8E2F0] flex flex-wrap items-center justify-between gap-y-6 gap-x-10">
-          <span className="text-xs uppercase tracking-[0.3em] text-[#9D84B7]">
-            As whispered about in
-          </span>
-          {["VOGUE", "L'OFFICIEL", "ELLE", "Harper's", "WSJ. Style"].map(
-            (b) => (
-              <span
-                key={b}
-                data-testid={`hero-press-${b.toLowerCase().replace(/[^a-z]/g, "")}`}
-                className="font-serif text-lg sm:text-xl tracking-wide text-[#1A1523]/70"
-              >
-                {b}
-              </span>
-            )
-          )}
         </div>
       </div>
     </section>

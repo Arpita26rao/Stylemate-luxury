@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
-import { Lock, ArrowUpRight } from "lucide-react";
+import { Lock, KeyRound, ArrowRight, Sparkles } from "lucide-react";
 import api, { formatApiErrorDetail } from "@/lib/api";
 import { toast } from "sonner";
 
@@ -18,7 +18,7 @@ export default function ResetPassword() {
     setLoading(true);
     try {
       await api.post("/auth/reset-password", { token: token.trim(), password });
-      toast.success("Password updated", { description: "Sign in with your new password." });
+      toast.success("Password updated 🎉");
       navigate("/login");
     } catch (e2) {
       setError(formatApiErrorDetail(e2.response?.data?.detail) || e2.message);
@@ -28,39 +28,40 @@ export default function ResetPassword() {
   };
 
   return (
-    <main
-      data-testid="reset-page"
-      className="min-h-screen flex items-center justify-center bg-[#FAF9FC] px-6"
-    >
-      <div className="max-w-md w-full bg-white border border-[#E8E2F0] p-10 sm:p-14">
-        <Link
-          to="/login"
-          data-testid="reset-back-link"
-          className="text-xs tracking-[0.25em] uppercase text-[#4A4553] hover:text-[#1A1523] transition-colors"
-        >
-          ← Sign in
+    <main data-testid="reset-page" className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 flex items-center justify-center px-4 py-8">
+      <div className="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-purple-100 p-8 sm:p-10">
+        <Link to="/" className="inline-flex items-center gap-2 mb-6">
+          <div className="w-10 h-10 rounded-xl bg-brand-gradient flex items-center justify-center shadow-md">
+            <Sparkles size={16} className="text-white" />
+          </div>
+          <span className="font-display font-bold text-xl text-gray-900">
+            Style<span className="text-brand-gradient">Mate</span>
+          </span>
         </Link>
 
-        <div className="mt-6 text-[10px] tracking-[0.3em] uppercase text-[#9D84B7]">
-          New Password
-        </div>
-        <h1 className="font-serif text-3xl sm:text-4xl text-[#1A1523] mt-2 leading-tight">
-          Reset password.
-        </h1>
+        <Link to="/login" data-testid="reset-back-link" className="text-sm text-gray-500 hover:text-purple-600">
+          ← Back to sign in
+        </Link>
 
-        <form onSubmit={submit} className="mt-8 space-y-6" data-testid="reset-form">
-          <div className="flex items-center border-b border-[#E8E2F0] focus-within:border-[#1A1523] transition-colors">
+        <h1 className="mt-4 font-display font-bold text-3xl text-gray-900">
+          Reset password
+        </h1>
+        <p className="mt-2 text-gray-600">Set a new password and you&rsquo;re back in.</p>
+
+        <form onSubmit={submit} data-testid="reset-form" className="mt-6 space-y-4">
+          <div className="relative">
+            <KeyRound size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               data-testid="reset-token-input"
               required
               value={token}
               onChange={(e) => setToken(e.target.value)}
-              placeholder="reset token"
-              className="flex-1 bg-transparent py-3 text-sm text-[#1A1523] placeholder-[#9D84B7]/60 focus:outline-none"
+              placeholder="Reset token"
+              className="w-full pl-12 pr-4 py-3.5 bg-purple-50/50 border border-purple-100 rounded-2xl focus:outline-none focus:border-purple-400 focus:bg-white focus:ring-4 focus:ring-purple-100 transition-all"
             />
           </div>
-          <div className="flex items-center border-b border-[#E8E2F0] focus-within:border-[#1A1523] transition-colors">
-            <Lock size={16} className="text-[#9D84B7] mr-3" />
+          <div className="relative">
+            <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               data-testid="reset-password-input"
               type="password"
@@ -68,13 +69,13 @@ export default function ResetPassword() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="new password (min 6 characters)"
-              className="flex-1 bg-transparent py-3 text-sm text-[#1A1523] placeholder-[#9D84B7]/60 focus:outline-none"
+              placeholder="New password (min 6 characters)"
+              className="w-full pl-12 pr-4 py-3.5 bg-purple-50/50 border border-purple-100 rounded-2xl focus:outline-none focus:border-purple-400 focus:bg-white focus:ring-4 focus:ring-purple-100 transition-all"
             />
           </div>
 
           {error && (
-            <div data-testid="reset-error" className="bg-[#FAF0F0] border border-[#E8C8C8] text-[#7A2222] text-sm px-4 py-3">
+            <div data-testid="reset-error" className="bg-rose-50 border border-rose-200 text-rose-700 text-sm rounded-xl px-4 py-3">
               {error}
             </div>
           )}
@@ -83,10 +84,10 @@ export default function ResetPassword() {
             data-testid="reset-submit-btn"
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-3 bg-[#1A1523] text-white px-8 py-4 text-xs uppercase tracking-[0.25em] hover:bg-[#7B5C9D] transition-colors duration-500 disabled:opacity-50"
+            className="w-full inline-flex items-center justify-center gap-2 bg-brand-gradient text-white font-semibold py-3.5 rounded-full shadow-lg hover:-translate-y-0.5 transition-all disabled:opacity-60"
           >
             {loading ? "Updating…" : "Update password"}
-            {!loading && <ArrowUpRight size={14} />}
+            {!loading && <ArrowRight size={16} />}
           </button>
         </form>
       </div>

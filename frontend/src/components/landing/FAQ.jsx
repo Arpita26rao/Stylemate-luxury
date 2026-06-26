@@ -3,92 +3,82 @@ import { Plus, Minus } from "lucide-react";
 
 const FAQS = [
   {
-    q: "Is StyleMate built for a specific gender or body type?",
-    a: "No. We support every gender expression and eight body types — Slim, Petite, Athletic, Pear, Apple, Rectangle, Hourglass, and Plus Size. The AI tailors silhouette, drape, and proportion to you.",
+    q: "Is StyleMate free to use?",
+    a: "Yes! StyleMate is completely free during launch. Generate unlimited outfits, save them, and use the AI chat — all free.",
   },
   {
-    q: "Does it work for traditional and Indian occasions?",
-    a: "Yes — weddings, festivals, traditional events, business meetings, beach holidays, and beyond. We support 17 occasion types and adapt budgets in INR.",
+    q: "Does it understand Indian occasions like haldi, sangeet, or pujas?",
+    a: "Absolutely. We cover 17 occasions including traditional Indian events — wedding, festival, traditional, business meeting, college, etc. Outfits respect the cultural vibe.",
   },
   {
-    q: "How does the AI know what suits my skin tone?",
-    a: "StyleMate considers your skin undertone alongside the season's palette and the occasion's tone. It avoids generic 'cool/warm' rules — recommendations are nuanced and editorial.",
+    q: "Can I shop the recommended outfits?",
+    a: "Yes — every outfit has a 'Buy Similar' button that opens search results on Myntra so you can shop the pieces immediately.",
   },
   {
-    q: "Can I use my own wardrobe?",
-    a: "Yes. Upload pieces to your private wardrobe and StyleMate composes outfits from clothes you already own.",
+    q: "What body types are supported?",
+    a: "All 8: Slim, Petite, Athletic, Pear, Apple, Rectangle, Hourglass, and Plus Size. The AI picks silhouettes that flatter your shape.",
   },
   {
-    q: "How much does this cost?",
-    a: "StyleMate is free during the atelier launch. Members will be invited to a paid concierge tier later — early members will lock in founders' pricing.",
+    q: "Does it work for men, women, and non-binary users?",
+    a: "Yes. StyleMate supports all gender expressions and adapts the outfit, accessories, and styling tips accordingly.",
   },
   {
-    q: "Where do the recommendations come from?",
-    a: "Each outfit is generated fresh for you by a fashion-tuned AI, then rendered on a model so you can see it before you wear it.",
+    q: "How accurate are the colour recommendations for my skin tone?",
+    a: "Very accurate. We pick colours based on your undertone, the season, and the occasion — not generic warm/cool rules.",
   },
 ];
 
 export const FAQ = () => {
   const [open, setOpen] = useState(0);
   return (
-    <section
-      id="faq"
-      data-testid="faq-section"
-      className="py-24 sm:py-32 bg-[#FAF9FC]"
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-20">
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="h-px w-12 bg-[#9D84B7]" />
-              <span className="text-xs tracking-[0.3em] uppercase text-[#9D84B7]">
-                Questions
-              </span>
-            </div>
-            <h2
-              data-testid="faq-title"
-              className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-[#1A1523]"
-            >
-              Things you might be <em className="italic text-[#7B5C9D]">wondering.</em>
-            </h2>
+    <section id="faq" data-testid="faq-section" className="py-20 sm:py-24 bg-gradient-to-br from-purple-50 to-white">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-14">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-purple-100 text-purple-700 rounded-full text-xs font-semibold mb-4">
+            Questions
           </div>
-          <div className="lg:col-span-7">
-            <div className="border-t border-[#E8E2F0]">
-              {FAQS.map((f, i) => {
-                const isOpen = open === i;
-                return (
-                  <div key={i} className="border-b border-[#E8E2F0]" data-testid={`faq-item-${i}`}>
-                    <button
-                      data-testid={`faq-toggle-${i}`}
-                      onClick={() => setOpen(isOpen ? -1 : i)}
-                      className="w-full flex items-start justify-between gap-6 py-6 text-left group"
-                    >
-                      <span className="font-serif text-lg sm:text-xl text-[#1A1523] leading-snug">
-                        {f.q}
-                      </span>
-                      <span className="text-[#9D84B7] mt-1 shrink-0 transition-colors group-hover:text-[#1A1523]">
-                        {isOpen ? <Minus size={18} /> : <Plus size={18} />}
-                      </span>
-                    </button>
-                    <div
-                      className={`grid transition-all duration-500 ease-out ${
-                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                      }`}
-                    >
-                      <div className="overflow-hidden">
-                        <p
-                          data-testid={`faq-answer-${i}`}
-                          className="text-[#4A4553] leading-relaxed pb-6 pr-8 max-w-2xl"
-                        >
-                          {f.a}
-                        </p>
-                      </div>
-                    </div>
+          <h2
+            data-testid="faq-title"
+            className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-gray-900 leading-tight"
+          >
+            Things you might be{" "}
+            <span className="text-brand-gradient">wondering</span>
+          </h2>
+        </div>
+
+        <div className="space-y-3">
+          {FAQS.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <div
+                key={i}
+                data-testid={`faq-item-${i}`}
+                className={`bg-white rounded-2xl border transition-all duration-300 ${
+                  isOpen ? "border-purple-300 shadow-lg shadow-purple-100" : "border-purple-100"
+                }`}
+              >
+                <button
+                  data-testid={`faq-toggle-${i}`}
+                  onClick={() => setOpen(isOpen ? -1 : i)}
+                  className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left"
+                >
+                  <span className="font-display font-semibold text-base sm:text-lg text-gray-900">
+                    {f.q}
+                  </span>
+                  <span className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${isOpen ? "bg-brand-gradient text-white" : "bg-purple-100 text-purple-600"}`}>
+                    {isOpen ? <Minus size={16} /> : <Plus size={16} />}
+                  </span>
+                </button>
+                <div className={`grid transition-all duration-400 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                  <div className="overflow-hidden">
+                    <p data-testid={`faq-answer-${i}`} className="px-5 sm:px-6 pb-5 text-gray-600 leading-relaxed text-sm sm:text-base">
+                      {f.a}
+                    </p>
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

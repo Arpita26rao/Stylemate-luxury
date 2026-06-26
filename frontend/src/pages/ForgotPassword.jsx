@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, ArrowUpRight } from "lucide-react";
+import { Mail, ArrowRight, Sparkles } from "lucide-react";
 import api, { formatApiErrorDetail } from "@/lib/api";
 import { toast } from "sonner";
 
@@ -19,7 +19,7 @@ export default function ForgotPassword() {
       const { data } = await api.post("/auth/forgot-password", { email: email.trim() });
       setSent(true);
       if (data._dev_token) setDevToken(data._dev_token);
-      toast.success("Check your email for the reset link");
+      toast.success("Check your email 💌");
     } catch (e2) {
       setError(formatApiErrorDetail(e2.response?.data?.detail) || e2.message);
     } finally {
@@ -28,81 +28,76 @@ export default function ForgotPassword() {
   };
 
   return (
-    <main
-      data-testid="forgot-page"
-      className="min-h-screen flex items-center justify-center bg-[#FAF9FC] px-6"
-    >
-      <div className="max-w-md w-full bg-white border border-[#E8E2F0] p-10 sm:p-14">
-        <Link
-          to="/login"
-          data-testid="forgot-back-link"
-          className="text-xs tracking-[0.25em] uppercase text-[#4A4553] hover:text-[#1A1523] transition-colors"
-        >
-          ← Sign in
+    <main data-testid="forgot-page" className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 flex items-center justify-center px-4 py-8">
+      <div className="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-purple-100 p-8 sm:p-10">
+        <Link to="/" className="inline-flex items-center gap-2 mb-6">
+          <div className="w-10 h-10 rounded-xl bg-brand-gradient flex items-center justify-center shadow-md">
+            <Sparkles size={16} className="text-white" />
+          </div>
+          <span className="font-display font-bold text-xl text-gray-900">
+            Style<span className="text-brand-gradient">Mate</span>
+          </span>
         </Link>
 
-        <div className="mt-6 text-[10px] tracking-[0.3em] uppercase text-[#9D84B7]">
-          Recovery
-        </div>
-        <h1 className="font-serif text-3xl sm:text-4xl text-[#1A1523] mt-2 leading-tight">
-          Forgot password.
+        <Link to="/login" data-testid="forgot-back-link" className="text-sm text-gray-500 hover:text-purple-600">
+          ← Back to sign in
+        </Link>
+
+        <h1 className="mt-4 font-display font-bold text-3xl text-gray-900">
+          Forgot password?
         </h1>
-        <p className="mt-3 text-sm text-[#4A4553]">
-          Enter your email — we&rsquo;ll send a quiet note with a reset link.
+        <p className="mt-2 text-gray-600">
+          No worries — we&rsquo;ll send you a reset link.
         </p>
 
         {!sent ? (
-          <form onSubmit={submit} className="mt-8 space-y-6" data-testid="forgot-form">
-            <div className="flex items-center border-b border-[#E8E2F0] focus-within:border-[#1A1523] transition-colors">
-              <Mail size={16} className="text-[#9D84B7] mr-3" />
+          <form onSubmit={submit} data-testid="forgot-form" className="mt-6 space-y-4">
+            <div className="relative">
+              <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 data-testid="forgot-email-input"
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="email"
-                className="flex-1 bg-transparent py-3 text-sm text-[#1A1523] placeholder-[#9D84B7]/60 focus:outline-none"
+                placeholder="Email address"
+                className="w-full pl-12 pr-4 py-3.5 bg-purple-50/50 border border-purple-100 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:border-purple-400 focus:bg-white focus:ring-4 focus:ring-purple-100 transition-all"
               />
             </div>
 
             {error && (
-              <div className="bg-[#FAF0F0] border border-[#E8C8C8] text-[#7A2222] text-sm px-4 py-3">
-                {error}
-              </div>
+              <div className="bg-rose-50 border border-rose-200 text-rose-700 text-sm rounded-xl px-4 py-3">{error}</div>
             )}
 
             <button
               data-testid="forgot-submit-btn"
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-3 bg-[#1A1523] text-white px-8 py-4 text-xs uppercase tracking-[0.25em] hover:bg-[#7B5C9D] transition-colors duration-500 disabled:opacity-50"
+              className="w-full inline-flex items-center justify-center gap-2 bg-brand-gradient text-white font-semibold py-3.5 rounded-full shadow-lg hover:-translate-y-0.5 transition-all disabled:opacity-60"
             >
               {loading ? "Sending…" : "Send reset link"}
-              {!loading && <ArrowUpRight size={14} />}
+              {!loading && <ArrowRight size={16} />}
             </button>
           </form>
         ) : (
-          <div data-testid="forgot-sent" className="mt-8 space-y-6">
-            <div className="bg-[#F3EDF7] border border-[#E8E2F0] p-6">
-              <p className="text-sm text-[#1A1523]">
-                If an account exists for that email, a reset link has been sent.
-              </p>
+          <div data-testid="forgot-sent" className="mt-6 space-y-4">
+            <div className="bg-purple-50 border border-purple-100 rounded-2xl p-5 text-sm text-gray-800">
+              ✅ If an account exists for that email, a reset link has been sent.
             </div>
             {devToken && (
-              <div className="bg-[#1A1523] text-white p-6">
-                <div className="text-[10px] tracking-[0.3em] uppercase text-[#C6B0E2] mb-3">
-                  Dev convenience (mocked email)
+              <div className="bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl p-5">
+                <div className="text-xs font-semibold text-purple-700 mb-2">
+                  Dev mode (mocked email)
                 </div>
-                <p className="text-sm mb-4 text-white/80">
-                  Real email delivery is mocked. Use this token to reset:
+                <p className="text-sm text-gray-700 mb-4">
+                  Email delivery is mocked. Use this token to reset:
                 </p>
                 <Link
                   to={`/reset-password?token=${devToken}`}
                   data-testid="forgot-dev-reset-link"
-                  className="inline-flex items-center gap-2 text-[#C6B0E2] hover:text-white text-xs uppercase tracking-[0.2em]"
+                  className="inline-flex items-center gap-2 bg-brand-gradient text-white px-5 py-2.5 rounded-full text-sm font-semibold"
                 >
-                  Go to reset page <ArrowUpRight size={12} />
+                  Go to reset page <ArrowRight size={14} />
                 </Link>
               </div>
             )}

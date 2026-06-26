@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Sparkles, Shirt, Heart, ArrowUpRight, MessageCircle } from "lucide-react";
+import { Sparkles, Shirt, Heart, ArrowRight, MessageCircle, TrendingUp } from "lucide-react";
 import api from "@/lib/api";
 import AppNavbar from "@/components/AppNavbar";
 import { useAuth } from "@/contexts/AuthContext";
@@ -42,137 +42,113 @@ export default function Dashboard() {
   const completion = Math.round((filled / profileFields.length) * 100);
 
   return (
-    <div data-testid="dashboard-page" className="min-h-screen bg-[#FAF9FC]">
+    <div data-testid="dashboard-page" className="min-h-screen bg-gradient-to-br from-purple-50/40 via-white to-pink-50/40">
       <AppNavbar />
 
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-12 sm:py-16">
-        <div className="flex items-center gap-3 mb-6">
-          <span className="h-px w-12 bg-[#9D84B7]" />
-          <span className="text-xs tracking-[0.3em] uppercase text-[#9D84B7]">
-            Members Lounge
-          </span>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        {/* Welcome */}
+        <div className="mb-8">
+          <h1
+            data-testid="dashboard-welcome"
+            className="font-display font-bold text-3xl sm:text-4xl text-gray-900"
+          >
+            Hi {user?.name?.split(" ")[0] || "friend"} 👋
+          </h1>
+          <p className="mt-2 text-gray-600">Here&rsquo;s what&rsquo;s happening in your wardrobe today.</p>
         </div>
-        <h1
-          data-testid="dashboard-welcome"
-          className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#1A1523] leading-tight"
-        >
-          Welcome, <em className="italic text-[#7B5C9D]">{user?.name?.split(" ")[0] || "darling"}.</em>
-        </h1>
 
-        {/* Quick actions + completion */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Quick actions */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6 mb-10">
           <Link
             to="/stylist"
             data-testid="dashboard-action-stylist"
-            className="lg:col-span-5 bg-[#1A1523] text-white p-8 group hover:bg-[#7B5C9D] transition-colors duration-500"
+            className="card-hover relative bg-brand-gradient rounded-3xl p-7 text-white overflow-hidden group"
           >
-            <Sparkles size={22} className="text-[#C6B0E2]" />
-            <div className="mt-8">
-              <div className="text-[10px] tracking-[0.3em] uppercase text-[#C6B0E2] mb-2">
-                AI Stylist
-              </div>
-              <div className="font-serif text-3xl">Compose a new look</div>
-              <div className="mt-3 text-sm text-white/70">A two-minute brief, a one-of-a-kind edit.</div>
+            <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl" />
+            <Sparkles size={28} className="text-white mb-6" />
+            <div className="font-display font-bold text-2xl">Generate Outfit ✨</div>
+            <p className="mt-2 text-white/85 text-sm">Get a complete AI-styled look in seconds.</p>
+            <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold">
+              Start <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </div>
-            <ArrowUpRight size={18} className="mt-8 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </Link>
 
           <Link
             to="/chat"
             data-testid="dashboard-action-chat"
-            className="lg:col-span-4 bg-white border border-[#E8E2F0] p-8 group hover:border-[#1A1523] transition-colors"
+            className="card-hover bg-white rounded-3xl p-7 border border-purple-100 group"
           >
-            <MessageCircle size={22} className="text-[#9D84B7]" />
-            <div className="mt-8">
-              <div className="text-[10px] tracking-[0.3em] uppercase text-[#9D84B7] mb-2">
-                Chat
-              </div>
-              <div className="font-serif text-3xl text-[#1A1523]">Ask anything</div>
-              <div className="mt-3 text-sm text-[#4A4553]">From a colour question to a wedding crisis.</div>
+            <div className="w-12 h-12 rounded-2xl bg-pink-100 flex items-center justify-center mb-6">
+              <MessageCircle size={20} className="text-pink-600" />
+            </div>
+            <div className="font-display font-bold text-2xl text-gray-900">Chat with stylist 💬</div>
+            <p className="mt-2 text-gray-600 text-sm">Ask anything — colour, occasion, wardrobe.</p>
+            <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-purple-600">
+              Open chat <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>
 
-          <div
-            data-testid="dashboard-completion"
-            className="lg:col-span-3 bg-[#F3EDF7] p-8 border border-[#E8E2F0]"
-          >
-            <div className="text-[10px] tracking-[0.3em] uppercase text-[#9D84B7]">
-              Profile · {completion}%
+          <div data-testid="dashboard-completion" className="bg-gradient-to-br from-purple-100 to-pink-100 rounded-3xl p-7 border border-purple-200">
+            <div className="flex items-center justify-between mb-4">
+              <div className="text-sm font-semibold text-purple-700">Your profile</div>
+              <div className="text-2xl font-display font-bold text-purple-700">{completion}%</div>
             </div>
-            <div className="mt-4 h-1 bg-white">
-              <div
-                className="h-1 bg-[#7B5C9D] transition-all duration-1000"
-                style={{ width: `${completion}%` }}
-              />
+            <div className="h-2 bg-white rounded-full overflow-hidden">
+              <div className="h-full bg-brand-gradient transition-all duration-1000" style={{ width: `${completion}%` }} />
             </div>
-            <p className="mt-5 text-sm text-[#4A4553] leading-relaxed">
-              A complete profile makes every recommendation sharper.
-            </p>
-            <Link
-              to="/profile"
-              className="mt-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#1A1523] hover:text-[#7B5C9D]"
-            >
-              Complete <ArrowUpRight size={12} />
+            <p className="mt-4 text-sm text-gray-700">Complete it for sharper outfits.</p>
+            <Link to="/profile" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-purple-700 hover:text-purple-800">
+              Complete profile <ArrowRight size={12} />
             </Link>
           </div>
         </div>
 
-        {/* Stats row */}
-        <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6">
-          <Stat label="Looks composed" value={loading ? "—" : history.length} icon={Sparkles} />
-          <Stat label="Saved outfits" value={loading ? "—" : saved.length} icon={Heart} />
-          <Stat label="Wardrobe items" value={loading ? "—" : wardrobe.length} icon={Shirt} />
-          <Stat label="Favorite colors" value={(user?.profile?.favorite_colors || []).length} icon={Heart} />
+        {/* Stats */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-12">
+          <Stat label="Outfits generated" value={loading ? "—" : history.length} icon={Sparkles} color="purple" />
+          <Stat label="Saved outfits" value={loading ? "—" : saved.length} icon={Heart} color="pink" />
+          <Stat label="Wardrobe pieces" value={loading ? "—" : wardrobe.length} icon={Shirt} color="rose" />
+          <Stat label="Favourite colours" value={(user?.profile?.favorite_colors || []).length} icon={TrendingUp} color="amber" />
         </div>
 
         {/* Saved outfits */}
-        <div className="mt-20">
-          <div className="flex items-end justify-between mb-8">
+        <div className="mb-12">
+          <div className="flex items-end justify-between mb-5">
             <div>
-              <div className="text-[10px] tracking-[0.3em] uppercase text-[#9D84B7] mb-3">
-                Your Archive
-              </div>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#1A1523]">
-                Saved looks
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-gray-900">
+                Your saved outfits 💜
               </h2>
+              <p className="mt-1 text-gray-600 text-sm">Looks you loved.</p>
             </div>
             {saved.length > 0 && (
-              <span className="text-xs uppercase tracking-[0.2em] text-[#4A4553]">
-                {saved.length} pieces
-              </span>
+              <div className="text-sm font-medium text-purple-600">{saved.length} saved</div>
             )}
           </div>
 
           {loading ? (
-            <div data-testid="dashboard-loading" className="text-[#9D84B7] text-xs uppercase tracking-[0.3em]">
-              Loading your archive…
+            <div data-testid="dashboard-loading" className="bg-white rounded-3xl p-10 text-center border border-purple-100">
+              <div className="text-sm text-gray-500">Loading…</div>
             </div>
           ) : saved.length === 0 ? (
-            <div
-              data-testid="dashboard-empty-saved"
-              className="bg-white border border-[#E8E2F0] p-12 text-center"
-            >
-              <p className="text-[#4A4553]">No saved looks yet.</p>
-              <Link
-                to="/stylist"
-                className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#1A1523] hover:text-[#7B5C9D]"
-              >
-                Compose your first <ArrowUpRight size={12} />
+            <div data-testid="dashboard-empty-saved" className="bg-white rounded-3xl p-10 sm:p-14 text-center border border-dashed border-purple-200">
+              <div className="w-14 h-14 rounded-2xl bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                <Heart size={22} className="text-purple-600" />
+              </div>
+              <h3 className="font-display font-semibold text-lg text-gray-900">No saved outfits yet</h3>
+              <p className="mt-1 text-sm text-gray-600">Generate your first look — you&rsquo;ll love it.</p>
+              <Link to="/stylist" className="mt-5 inline-flex items-center gap-2 bg-brand-gradient text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-md">
+                <Sparkles size={14} /> Generate Outfit
               </Link>
             </div>
           ) : (
-            <div className="space-y-8">
+            <div className="space-y-6">
               {saved.slice(0, 3).map((o) => (
                 <OutfitCard
                   key={o.id}
                   outfit={o}
-                  compact={false}
                   onChange={(updated) => {
-                    if (updated === null) {
-                      setSaved(saved.filter((x) => x.id !== o.id));
-                    } else {
-                      setSaved(saved.map((x) => (x.id === o.id ? updated : x)));
-                    }
+                    if (updated === null) setSaved(saved.filter((x) => x.id !== o.id));
+                    else setSaved(saved.map((x) => (x.id === o.id ? updated : x)));
                   }}
                 />
               ))}
@@ -182,38 +158,31 @@ export default function Dashboard() {
 
         {/* Recent history */}
         {history.length > 0 && (
-          <div className="mt-20">
-            <div className="flex items-end justify-between mb-8">
-              <div>
-                <div className="text-[10px] tracking-[0.3em] uppercase text-[#9D84B7] mb-3">
-                  Recent
-                </div>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#1A1523]">
-                  Recommendation history
-                </h2>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {history.slice(0, 6).map((o) => (
+          <div>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-gray-900 mb-5">
+              Recent generations
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+              {history.slice(0, 8).map((o) => (
                 <div
                   key={o.id}
                   data-testid={`history-thumb-${o.id}`}
-                  className="bg-white border border-[#E8E2F0] overflow-hidden"
+                  className="card-hover bg-white border border-purple-100 rounded-2xl overflow-hidden"
                 >
-                  <div className="aspect-[3/4] bg-[#F3EDF7] overflow-hidden">
+                  <div className="aspect-[3/4] bg-gradient-to-br from-purple-100 to-pink-100 overflow-hidden">
                     {o.image_data ? (
                       <img src={o.image_data} alt={o.recommendation?.outfit_name} className="w-full h-full object-cover" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[#9D84B7]">
-                        <Sparkles size={24} />
+                      <div className="w-full h-full flex items-center justify-center">
+                        <Sparkles size={22} className="text-purple-400" />
                       </div>
                     )}
                   </div>
-                  <div className="p-5">
-                    <div className="text-[10px] tracking-[0.25em] uppercase text-[#9D84B7]">
+                  <div className="p-3 sm:p-4">
+                    <div className="text-[10px] font-semibold text-purple-600 uppercase tracking-wide">
                       {o.request?.occasion}
                     </div>
-                    <div className="mt-2 font-serif text-lg text-[#1A1523]">
+                    <div className="mt-1.5 font-display font-semibold text-sm text-gray-900 leading-tight truncate">
                       {o.recommendation?.outfit_name}
                     </div>
                   </div>
@@ -227,10 +196,22 @@ export default function Dashboard() {
   );
 }
 
-const Stat = ({ label, value, icon: Icon }) => (
-  <div data-testid={`stat-${label.toLowerCase().replace(/\s+/g, "-")}`} className="bg-white border border-[#E8E2F0] p-6">
-    <Icon size={16} className="text-[#9D84B7]" />
-    <div className="mt-4 font-serif text-3xl text-[#1A1523]">{value}</div>
-    <div className="mt-1 text-[10px] tracking-[0.25em] uppercase text-[#4A4553]">{label}</div>
-  </div>
-);
+const STAT_COLOR = {
+  purple: { bg: "bg-purple-100", text: "text-purple-600" },
+  pink: { bg: "bg-pink-100", text: "text-pink-600" },
+  rose: { bg: "bg-rose-100", text: "text-rose-600" },
+  amber: { bg: "bg-amber-100", text: "text-amber-600" },
+};
+
+const Stat = ({ label, value, icon: Icon, color }) => {
+  const c = STAT_COLOR[color];
+  return (
+    <div data-testid={`stat-${label.toLowerCase().replace(/\s+/g, "-")}`} className="bg-white rounded-2xl p-4 sm:p-5 border border-purple-100">
+      <div className={`w-10 h-10 rounded-xl ${c.bg} flex items-center justify-center mb-3`}>
+        <Icon size={16} className={c.text} />
+      </div>
+      <div className="font-display font-bold text-2xl text-gray-900">{value}</div>
+      <div className="mt-0.5 text-xs sm:text-sm text-gray-600">{label}</div>
+    </div>
+  );
+};

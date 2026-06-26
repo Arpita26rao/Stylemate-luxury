@@ -1,146 +1,78 @@
-import { useState } from "react";
-import { Instagram, Twitter, Mail, ArrowUpRight } from "lucide-react";
-import { toast } from "sonner";
+import { Sparkles, Instagram, Twitter, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const cols = [
-  {
-    title: "Atelier",
-    links: ["The Story", "Editorial", "Press", "Careers"],
-  },
-  {
-    title: "Experience",
-    links: ["Members", "Gifting", "Concierge", "Studios"],
-  },
-  {
-    title: "Quiet Print",
-    links: ["Privacy", "Terms", "Cookies", "Accessibility"],
-  },
+const COLS = [
+  { title: "Product", links: ["AI Stylist", "Wardrobe", "Chat", "Dashboard"] },
+  { title: "Company", links: ["About", "Blog", "Careers", "Press"] },
+  { title: "Legal", links: ["Privacy", "Terms", "Cookies"] },
 ];
 
-export const Footer = () => {
-  const [email, setEmail] = useState("");
-
-  const submit = (e) => {
-    e.preventDefault();
-    if (!email.includes("@")) {
-      toast.error("Please enter a valid email");
-      return;
-    }
-    toast.success("Welcome to the salon", {
-      description: "A letter is on its way.",
-    });
-    setEmail("");
-  };
-
-  return (
-    <footer
-      id="footer"
-      data-testid="footer-section"
-      className="bg-[#1A1523] text-white pt-24 sm:pt-32 pb-10"
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Newsletter */}
-          <div className="lg:col-span-6">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="h-px w-12 bg-[#C6B0E2]" />
-              <span className="text-xs tracking-[0.3em] uppercase text-[#C6B0E2] font-medium">
-                The Letter
-              </span>
+export const Footer = () => (
+  <footer id="footer" data-testid="footer-section" className="bg-gradient-to-br from-purple-50 via-white to-pink-50 pt-16 pb-8 border-t border-purple-100">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+        {/* Brand */}
+        <div className="md:col-span-5">
+          <Link to="/" data-testid="footer-logo" className="inline-flex items-center gap-2">
+            <div className="w-10 h-10 rounded-xl bg-brand-gradient flex items-center justify-center shadow-md shadow-purple-200">
+              <Sparkles size={18} className="text-white" />
             </div>
-            <h3 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
-              A weekly note from <em className="italic text-[#C6B0E2]">the atelier.</em>
-            </h3>
-            <p className="mt-6 max-w-md text-white/60 leading-relaxed">
-              Quiet musings on fabric, season, and the art of getting dressed.
-              No noise, no sales — only the things we&rsquo;d whisper to a friend.
-            </p>
+            <span className="font-display font-bold text-2xl text-gray-900">
+              Style<span className="text-brand-gradient">Mate</span>
+            </span>
+          </Link>
+          <p className="mt-4 text-gray-600 text-sm sm:text-base max-w-md leading-relaxed">
+            India&rsquo;s friendliest AI fashion assistant. Find your perfect outfit for any occasion in seconds.
+          </p>
 
-            <form
-              onSubmit={submit}
-              data-testid="footer-newsletter-form"
-              className="mt-10 flex items-center border-b border-white/30 focus-within:border-[#C6B0E2] transition-colors max-w-md"
-            >
-              <Mail size={16} className="text-white/50 mr-3" />
-              <input
-                data-testid="footer-newsletter-input"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
-                className="flex-1 bg-transparent py-4 text-sm tracking-wide text-white placeholder-white/40 focus:outline-none"
-              />
-              <button
-                data-testid="footer-newsletter-submit"
-                type="submit"
-                className="text-xs uppercase tracking-[0.25em] text-white hover:text-[#C6B0E2] transition-colors flex items-center gap-2"
-              >
-                Subscribe <ArrowUpRight size={14} />
-              </button>
-            </form>
-          </div>
-
-          {/* Link columns */}
-          <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-8">
-            {cols.map((c) => (
-              <div key={c.title}>
-                <div className="text-[10px] tracking-[0.3em] uppercase text-[#C6B0E2] mb-6">
-                  {c.title}
-                </div>
-                <ul className="space-y-4">
-                  {c.links.map((l) => (
-                    <li key={l}>
-                      <a
-                        href="#"
-                        data-testid={`footer-link-${l.toLowerCase().replace(/\s+/g, "-")}`}
-                        className="text-sm text-white/70 hover:text-white transition-colors"
-                      >
-                        {l}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Massive brand line */}
-        <div className="mt-24 pt-12 border-t border-white/10">
-          <div
-            data-testid="footer-brand-wordmark"
-            className="font-serif text-[18vw] sm:text-[14vw] lg:text-[180px] leading-none tracking-tighter text-white/95"
-          >
-            StyleMate<span className="italic text-[#C6B0E2]">.</span>
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-6">
-          <div className="text-xs tracking-[0.2em] uppercase text-white/50">
-            © 2026 StyleMate Atelier · Composed in Paris & Tokyo
-          </div>
-          <div className="flex items-center gap-4">
-            <a
-              href="#"
-              data-testid="footer-social-instagram"
-              className="w-10 h-10 border border-white/20 hover:border-[#C6B0E2] flex items-center justify-center transition-colors"
-              aria-label="Instagram"
-            >
+          <div className="mt-6 flex items-center gap-3">
+            <a href="#" data-testid="footer-social-instagram" aria-label="Instagram" className="w-10 h-10 rounded-full bg-white border border-purple-100 flex items-center justify-center text-gray-700 hover:bg-brand-gradient hover:text-white hover:border-transparent transition-all">
               <Instagram size={16} />
             </a>
-            <a
-              href="#"
-              data-testid="footer-social-twitter"
-              className="w-10 h-10 border border-white/20 hover:border-[#C6B0E2] flex items-center justify-center transition-colors"
-              aria-label="Twitter"
-            >
+            <a href="#" data-testid="footer-social-twitter" aria-label="Twitter" className="w-10 h-10 rounded-full bg-white border border-purple-100 flex items-center justify-center text-gray-700 hover:bg-brand-gradient hover:text-white hover:border-transparent transition-all">
               <Twitter size={16} />
+            </a>
+            <a href="#" data-testid="footer-social-email" aria-label="Email" className="w-10 h-10 rounded-full bg-white border border-purple-100 flex items-center justify-center text-gray-700 hover:bg-brand-gradient hover:text-white hover:border-transparent transition-all">
+              <Mail size={16} />
             </a>
           </div>
         </div>
+
+        {/* Columns */}
+        <div className="md:col-span-7 grid grid-cols-3 gap-6">
+          {COLS.map((c) => (
+            <div key={c.title}>
+              <div className="font-display font-semibold text-gray-900 mb-4">
+                {c.title}
+              </div>
+              <ul className="space-y-3">
+                {c.links.map((l) => (
+                  <li key={l}>
+                    <a
+                      href="#"
+                      data-testid={`footer-link-${l.toLowerCase().replace(/\s+/g, "-")}`}
+                      className="text-sm text-gray-600 hover:text-purple-600 transition-colors"
+                    >
+                      {l}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="pt-6 border-t border-purple-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="text-sm text-gray-500">
+          © 2026 StyleMate · Made with 💜 in India
+        </div>
+        <div className="text-sm text-gray-500">
+          Powered by Gemini AI
+        </div>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;
