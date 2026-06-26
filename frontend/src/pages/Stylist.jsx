@@ -331,7 +331,7 @@ const CardGrid = ({ options, value, onChange, name, small }) => (
         <button
           type="button"
           key={o.label}
-          data-testid={`stylist-${name}-${o.label.toLowerCase().replace(/[^a-z]+/g, "-")}`}
+          data-testid={`stylist-${name}-${o.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}
           onClick={() => onChange(o.label)}
           className={`relative p-3 sm:p-4 rounded-2xl border-2 transition-all text-left ${
             active

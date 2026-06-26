@@ -227,7 +227,7 @@ const Cards = ({ options, value, onChange, name }) => (
         <button
           type="button"
           key={o.label}
-          data-testid={`onboarding-${name}-${o.label.toLowerCase().replace(/[^a-z]+/g, "-")}`}
+          data-testid={`onboarding-${name}-${o.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}
           onClick={() => onChange(o.label)}
           className={`p-3 rounded-2xl border-2 transition-all text-left ${
             active ? "border-purple-500 bg-purple-50 shadow-md" : "border-purple-100 hover:border-purple-300 bg-white"
