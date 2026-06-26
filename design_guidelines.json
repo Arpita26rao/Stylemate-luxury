@@ -1,0 +1,113 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 5 (Luxury) mixed with Archetype 3 (Pastel & Soft)",
+  "project_name": "StyleMate",
+  "domain": "AI Fashion Assistant",
+  "design_philosophy": "Meaning Over Decoration. Moving away from ornate borders and heavy tech gradients. High-end editorial feel using massive negative space, feminine contrast, soft pastel palettes (lavender, purple, cream) grounded by deep charcoal.",
+  "typography": {
+    "strategy": "The 'Old Money Tech' - Classic Serif Headings with Sterile Modern Mono/Sans Body.",
+    "primary_font": {
+      "family": "Playfair Display",
+      "type": "serif",
+      "usage": "Headings, Large Numbers, Quotes",
+      "weights": ["400", "600"]
+    },
+    "secondary_font": {
+      "family": "Outfit",
+      "type": "sans-serif",
+      "usage": "Body, Subheadings, Buttons, Labels",
+      "weights": ["300", "400", "500"]
+    },
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl+ tracking-tighter leading-none font-serif text-[#1A1523]",
+      "h2": "text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight font-serif text-[#1A1523]",
+      "h3": "text-xl sm:text-2xl font-serif text-[#1A1523]",
+      "body": "text-base leading-relaxed font-sans text-[#4A4553]",
+      "overline": "text-xs tracking-[0.2em] uppercase font-sans text-[#9D84B7] font-medium"
+    }
+  },
+  "colors": {
+    "backgrounds": {
+      "primary": "#FFFFFF",
+      "secondary": "#FAF9FC",
+      "accent_soft": "#F3EDF7",
+      "dark_contrast": "#1A1523"
+    },
+    "text": {
+      "primary": "#1A1523",
+      "secondary": "#4A4553",
+      "inverse": "#FFFFFF",
+      "accent": "#7B5C9D"
+    },
+    "borders": {
+      "subtle": "#E8E2F0",
+      "active": "#9D84B7"
+    },
+    "interactive": {
+      "cta_bg": "#9D84B7",
+      "cta_hover": "#7B5C9D",
+      "link": "#1A1523"
+    }
+  },
+  "layout_and_spacing": {
+    "global_padding": "py-24 sm:py-32",
+    "container": "max-w-7xl mx-auto px-6 lg:px-8",
+    "grid_system": "MODE A: The 'Tetris' Grid. Asymmetrical, wide gaps (gap-12 to gap-16). Never fill 100% perfectly. Leave breathing room.",
+    "radius": "rounded-none or rounded-sm for an editorial, print-like feel. No heavy rounding."
+  },
+  "surfaces_and_components": {
+    "navbar": {
+      "style": "Crystal Glassmorphism",
+      "classes": "fixed top-0 w-full z-50 backdrop-blur-xl bg-white/70 border-b border-[#E8E2F0]/50",
+      "instructions": "Do not hide desktop links behind a hamburger menu. Elegant Playfair Display logo."
+    },
+    "buttons": {
+      "style": "Solid sharp edges or minimal rounding",
+      "classes_primary": "bg-[#9D84B7] text-white px-8 py-4 text-sm uppercase tracking-widest hover:bg-[#7B5C9D] transition-colors",
+      "classes_secondary": "bg-transparent text-[#1A1523] border border-[#E8E2F0] px-8 py-4 text-sm uppercase tracking-widest hover:border-[#1A1523] transition-colors"
+    },
+    "cards": {
+      "style": "Flat Solid (No Glassmorphism)",
+      "classes": "bg-[#FAF9FC] border border-[#E8E2F0] p-8 md:p-12",
+      "instructions": "No heavy drop shadows. Rely on padding and 1px borders."
+    }
+  },
+  "sections_instructions": {
+    "hero": "Left-aligned massive H1 (Playfair Display) overlapping slightly with the hero image on the right. Image should span large height (max-h-[80vh]). Use a soft pastel background (#FAF9FC) for the section.",
+    "features": "Bento 'Tetris' Grid. Feature 1 (AI Styling) taking col-span-8, Feature 2 (Virtual Try-On) taking col-span-4. Images should have a magazine editorial vibe.",
+    "how_it_works": "Staggered vertical list. Use massive background numbers ('01', '02') in Playfair Display with low opacity (text-[#E8E2F0]) overlapping the step content.",
+    "testimonials": "Editorial portrait layout. Large quotation marks. Text in Playfair Display italic.",
+    "footer": "Massive contrast shift. Dark background (#1A1523) with white and pastel lavender text. Massive spacing."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.pexels.com/photos/1066171/pexels-photo-1066171.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "category": "hero",
+      "description": "Artistic portrait of a fashionable model in a moody studio setting. Use as the main hero visual."
+    },
+    {
+      "url": "https://images.pexels.com/photos/9854885/pexels-photo-9854885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "category": "features",
+      "description": "Elegant woman with VOGUE poster. Use for 'AI Styling / Personalization' feature."
+    },
+    {
+      "url": "https://images.pexels.com/photos/20089367/pexels-photo-20089367.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "category": "how_it_works",
+      "description": "Woman in elegant pink dress. Use for 'Virtual Try-On' or 'Step 3: See Your Look' visual."
+    },
+    {
+      "url": "https://images.pexels.com/photos/21070581/pexels-photo-21070581.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "category": "testimonials",
+      "description": "Black and white portrait of a woman. Use as a high-end customer testimonial portrait."
+    }
+  ],
+  "motion_and_interactions": {
+    "hover_states": "Images should scale subtly (1.05) on hover within hidden overflow containers.",
+    "scroll": "Staggered entrance animations for lists and grid items.",
+    "transitions": "Use specific properties (e.g., transition-colors, transition-transform duration-500 ease-out)."
+  },
+  "testing": {
+    "requirements": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case."
+  },
+  "instructions_to_main_agent": "Use Tailwind CSS + plain HTML semantics (no Shadcn Card/Section wrappers for layout) for max creative freedom. Ensure 'Playfair Display' and 'Outfit' fonts are imported via Google Fonts. Strict adherence to the color palette is required. Do not invent gradients. Use the provided image URLs."
+}
