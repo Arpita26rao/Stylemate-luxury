@@ -455,11 +455,16 @@ async def shutdown():
 # Include router
 app.include_router(api)
 
-# CORS — explicit origin required for credentials
-frontend_url = os.environ.get("FRONTEND_URL", "http://localhost:3000")
+# CORS — read from CORS_ORIGINS env var
+cors_origins = os.environ.get("CORS_ORIGINS", "*")
+if cors_origins == "*":
+    allow_origins = ["*"]
+else:
+    allow_origins = [o.strip() for o in cors_origins.split(",")]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[frontend_url, "http://localhost:3000"],
+    allow_origins=allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
