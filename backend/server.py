@@ -225,6 +225,12 @@ async def stylist_recommend(payload: StylistRequest, current_user: dict = Depend
         recommendation = await generate_outfit_recommendation(profile)
     except Exception as e:
         logger.exception("Stylist recommend failed")
+        err = str(e).lower()
+        if "budget" in err and "exceed" in err:
+            raise HTTPException(
+                status_code=503,
+                detail="The atelier is at capacity right now. Please try again in a moment, or top up your AI credits if you're the owner.",
+            )
         raise HTTPException(status_code=500, detail=f"AI stylist error: {str(e)}")
 
     image_data_url = None
