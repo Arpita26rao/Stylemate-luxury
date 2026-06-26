@@ -1,11 +1,13 @@
 import { ArrowUpRight, Sparkles } from "lucide-react";
-import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 
 export const Hero = () => {
-  const handlePrimary = () => {
-    toast.success("Welcome to StyleMate", {
-      description: "Tell us your style — we'll do the rest.",
-    });
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const handlePrimary = () => navigate(user ? "/dashboard" : "/register");
+  const handleSecondary = () => {
+    document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -61,11 +63,11 @@ export const Hero = () => {
               </button>
               <button
                 data-testid="hero-cta-secondary"
-                onClick={handlePrimary}
+                onClick={handleSecondary}
                 className="inline-flex items-center justify-center gap-3 bg-transparent text-[#1A1523] border border-[#1A1523]/20 px-8 py-5 text-xs uppercase tracking-[0.25em] hover:border-[#1A1523] transition-colors duration-500"
               >
                 <Sparkles size={14} />
-                Watch the Story
+                See How It Works
               </button>
             </div>
 

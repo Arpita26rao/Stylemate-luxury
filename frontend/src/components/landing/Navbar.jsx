@@ -1,17 +1,20 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { toast } from "sonner";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 
 const links = [
   { label: "Features", href: "#features" },
   { label: "How it Works", href: "#how-it-works" },
   { label: "Testimonials", href: "#testimonials" },
-  { label: "Journal", href: "#footer" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { user } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -19,11 +22,8 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleCta = () => {
-    toast.success("You're on the list", {
-      description: "We'll reach out when StyleMate opens to new members.",
-    });
-  };
+  const goSignIn = () => navigate("/login");
+  const goCta = () => navigate(user ? "/dashboard" : "/register");
 
   return (
     <header
@@ -36,8 +36,8 @@ export const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="h-20 flex items-center justify-between">
-          <a
-            href="#"
+          <Link
+            to="/"
             data-testid="navbar-logo"
             className="flex items-baseline gap-2"
           >
@@ -47,7 +47,7 @@ export const Navbar = () => {
             <span className="text-[10px] tracking-[0.3em] uppercase text-[#9D84B7] font-medium">
               AI · Atelier
             </span>
-          </a>
+          </Link>
 
           <nav className="hidden md:flex items-center gap-10">
             {links.map((l) => (
@@ -63,19 +63,21 @@ export const Navbar = () => {
           </nav>
 
           <div className="hidden md:flex items-center gap-4">
-            <button
-              data-testid="navbar-signin-btn"
-              onClick={handleCta}
-              className="text-sm tracking-wide text-[#1A1523] hover:text-[#7B5C9D] transition-colors"
-            >
-              Sign in
-            </button>
+            {!user && (
+              <button
+                data-testid="navbar-signin-btn"
+                onClick={goSignIn}
+                className="text-sm tracking-wide text-[#1A1523] hover:text-[#7B5C9D] transition-colors"
+              >
+                Sign in
+              </button>
+            )}
             <button
               data-testid="navbar-cta-btn"
-              onClick={handleCta}
+              onClick={goCta}
               className="bg-[#1A1523] text-white px-6 py-3 text-xs uppercase tracking-[0.2em] hover:bg-[#7B5C9D] transition-colors duration-500"
             >
-              Get Early Access
+              {user ? "Open Atelier" : "Get Early Access"}
             </button>
           </div>
 
@@ -108,19 +110,21 @@ export const Navbar = () => {
               </a>
             ))}
             <div className="pt-4 border-t border-[#E8E2F0] flex flex-col gap-3">
+              {!user && (
+                <button
+                  onClick={() => { setOpen(false); goSignIn(); }}
+                  className="text-sm text-left text-[#1A1523]"
+                  data-testid="mobile-signin-btn"
+                >
+                  Sign in
+                </button>
+              )}
               <button
-                onClick={handleCta}
-                className="text-sm text-left text-[#1A1523]"
-                data-testid="mobile-signin-btn"
-              >
-                Sign in
-              </button>
-              <button
-                onClick={handleCta}
+                onClick={() => { setOpen(false); goCta(); }}
                 data-testid="mobile-cta-btn"
                 className="bg-[#1A1523] text-white px-6 py-3 text-xs uppercase tracking-[0.2em]"
               >
-                Get Early Access
+                {user ? "Open Atelier" : "Get Early Access"}
               </button>
             </div>
           </div>
