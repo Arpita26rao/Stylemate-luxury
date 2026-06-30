@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Menu, X, Sparkles } from "lucide-react";
-import { useAuth } from "@/contexts/AuthContext";
 
 const links = [
   { label: "How it Works", href: "#how-it-works" },
@@ -13,7 +12,6 @@ const links = [
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { user } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -22,8 +20,7 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const goSignIn = () => navigate("/login");
-  const goCta = () => navigate(user ? "/dashboard" : "/register");
+  const goGenerate = () => navigate("/stylist");
 
   return (
     <header
@@ -59,21 +56,12 @@ export const Navbar = () => {
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
-            {!user && (
-              <button
-                data-testid="navbar-signin-btn"
-                onClick={goSignIn}
-                className="text-sm font-medium text-gray-700 hover:text-purple-600 px-4 py-2 transition-colors"
-              >
-                Sign in
-              </button>
-            )}
             <button
               data-testid="navbar-cta-btn"
-              onClick={goCta}
+              onClick={goGenerate}
               className="bg-brand-gradient text-white font-semibold px-5 py-2.5 rounded-full text-sm hover:shadow-lg hover:shadow-purple-300 transition-all hover:-translate-y-0.5"
             >
-              {user ? "Open Dashboard" : "Try It Free"}
+              Generate Outfit
             </button>
           </div>
 
@@ -102,24 +90,13 @@ export const Navbar = () => {
                 {l.label}
               </a>
             ))}
-            <div className="pt-3 border-t border-purple-100 flex flex-col gap-3">
-              {!user && (
-                <button
-                  data-testid="mobile-signin-btn"
-                  onClick={() => { setOpen(false); goSignIn(); }}
-                  className="text-sm font-medium text-gray-700 text-left"
-                >
-                  Sign in
-                </button>
-              )}
-              <button
-                data-testid="mobile-cta-btn"
-                onClick={() => { setOpen(false); goCta(); }}
-                className="bg-brand-gradient text-white font-semibold px-5 py-3 rounded-full text-sm shadow-md"
-              >
-                {user ? "Open Dashboard" : "Try It Free"}
-              </button>
-            </div>
+            <button
+              data-testid="mobile-cta-btn"
+              onClick={() => { setOpen(false); goGenerate(); }}
+              className="bg-brand-gradient text-white font-semibold px-5 py-3 rounded-full text-sm shadow-md"
+            >
+              Generate Outfit
+            </button>
           </div>
         </div>
       )}

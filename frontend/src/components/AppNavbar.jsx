@@ -1,30 +1,21 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { LogOut, User, Sparkles, Shirt, MessageCircle, LayoutDashboard, Menu, X } from "lucide-react";
-import { useAuth } from "@/contexts/AuthContext";
+import { Link, NavLink } from "react-router-dom";
+import { Sparkles, Shirt, MessageCircle, Heart, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const items = [
-  { to: "/dashboard", label: "Home", icon: LayoutDashboard, testid: "appnav-dashboard" },
   { to: "/stylist", label: "AI Stylist", icon: Sparkles, testid: "appnav-stylist" },
+  { to: "/saved", label: "Saved", icon: Heart, testid: "appnav-saved" },
   { to: "/wardrobe", label: "Wardrobe", icon: Shirt, testid: "appnav-wardrobe" },
   { to: "/chat", label: "Chat", icon: MessageCircle, testid: "appnav-chat" },
-  { to: "/profile", label: "Profile", icon: User, testid: "appnav-profile" },
 ];
 
 export default function AppNavbar() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-
-  const onLogout = () => {
-    logout();
-    navigate("/");
-  };
 
   return (
     <header data-testid="app-navbar" className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-purple-100 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <Link to="/dashboard" data-testid="appnav-logo" className="flex items-center gap-2 group">
+        <Link to="/" data-testid="appnav-logo" className="flex items-center gap-2 group">
           <div className="w-9 h-9 rounded-xl bg-brand-gradient flex items-center justify-center shadow-md shadow-purple-200 group-hover:scale-105 transition-transform">
             <Sparkles size={16} className="text-white" />
           </div>
@@ -53,20 +44,6 @@ export default function AppNavbar() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
-          <div className="text-sm font-medium text-gray-700 truncate max-w-[160px]">
-            Hi, {user?.name?.split(" ")[0] || "friend"} 👋
-          </div>
-          <button
-            data-testid="appnav-logout-btn"
-            onClick={onLogout}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm font-medium text-gray-700 hover:bg-purple-50 transition-colors"
-          >
-            <LogOut size={14} />
-            Sign out
-          </button>
-        </div>
-
         <button
           data-testid="appnav-mobile-toggle"
           onClick={() => setOpen((s) => !s)}
@@ -94,14 +71,6 @@ export default function AppNavbar() {
               {it.label}
             </NavLink>
           ))}
-          <button
-            data-testid="mobile-appnav-logout-btn"
-            onClick={onLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-700"
-          >
-            <LogOut size={16} />
-            Sign out
-          </button>
         </div>
       )}
     </header>

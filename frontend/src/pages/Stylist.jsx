@@ -5,7 +5,6 @@ import api, { formatApiErrorDetail } from "@/lib/api";
 import { toast } from "sonner";
 import AppNavbar from "@/components/AppNavbar";
 import OutfitCard from "@/components/OutfitCard";
-import { useAuth } from "@/contexts/AuthContext";
 
 const OCCASIONS = [
   { label: "Date", emoji: "❤️" },
@@ -96,18 +95,16 @@ const GENDERS = [
 
 export default function Stylist() {
   const location = useLocation();
-  const { user } = useAuth();
-  const p = user?.profile || {};
   const [form, setForm] = useState({
-    gender: p.gender || "",
-    age: p.age || "",
-    body_type: p.body_type || "",
-    skin_tone: p.skin_tone || "",
+    gender: "",
+    age: "",
+    body_type: "",
+    skin_tone: "",
     occasion: location.state?.occasion || "",
     weather: "",
-    budget: p.budget || "",
-    favorite_colors: p.favorite_colors || [],
-    preferred_style: p.preferred_style || "",
+    budget: "",
+    favorite_colors: [],
+    preferred_style: "",
   });
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);

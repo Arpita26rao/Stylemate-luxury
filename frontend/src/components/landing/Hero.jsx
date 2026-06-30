@@ -1,6 +1,5 @@
 import { Sparkles, ArrowRight, Star } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "@/contexts/AuthContext";
 
 const QUICK_CHIPS = [
   { label: "Date", emoji: "❤️" },
@@ -16,10 +15,8 @@ const QUICK_CHIPS = [
 
 export const Hero = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
   const goGenerate = (occasion) => {
-    const dest = user ? "/stylist" : "/register";
-    navigate(dest, { state: { occasion } });
+    navigate("/stylist", { state: { occasion } });
   };
 
   return (

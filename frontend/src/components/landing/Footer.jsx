@@ -2,7 +2,7 @@ import { Sparkles, Instagram, Twitter, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const COLS = [
-  { title: "Product", links: ["AI Stylist", "Wardrobe", "Chat", "Dashboard"] },
+  { title: "Product", links: ["AI Stylist", "Wardrobe", "Chat", "Saved"] },
   { title: "Company", links: ["About", "Blog", "Careers", "Press"] },
   { title: "Legal", links: ["Privacy", "Terms", "Cookies"] },
 ];

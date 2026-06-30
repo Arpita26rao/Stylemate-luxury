@@ -3,19 +3,30 @@ import axios from "axios";
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 export const API_BASE = `${BACKEND_URL}/api`;
 
+const SESSION_KEY = "stylemate_session";
+
+function getOrCreateSessionId() {
+  let sid = localStorage.getItem(SESSION_KEY);
+  if (!sid) {
+    sid =
+      (typeof crypto !== "undefined" && crypto.randomUUID && crypto.randomUUID()) ||
+      `s-${Math.random().toString(36).slice(2)}-${Date.now().toString(36)}`;
+    localStorage.setItem(SESSION_KEY, sid);
+  }
+  return sid;
+}
+
+// Ensure session id exists at module load
+getOrCreateSessionId();
+
 const api = axios.create({
   baseURL: API_BASE,
   headers: { "Content-Type": "application/json" },
 });
 
-export const TOKEN_KEY = "stylemate_token";
-
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (token) {
-    config.headers = config.headers || {};
-    config.headers.Authorization = `Bearer ${token}`;
-  }
+  config.headers = config.headers || {};
+  config.headers["X-Session-Id"] = getOrCreateSessionId();
   return config;
 });
 
