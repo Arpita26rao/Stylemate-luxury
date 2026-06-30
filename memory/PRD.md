@@ -1,60 +1,52 @@
 # StyleMate — PRD
 
 ## Architecture
-- Frontend: React 19 + Tailwind + Shadcn + Sonner + lucide-react (Poppins + Inter fonts)
-- Backend: FastAPI + Motor (MongoDB) — platform standard
-- Auth: JWT (HS256, 7d) + bcrypt, localStorage + Authorization Bearer
+- Frontend: React 19 + Tailwind + Shadcn + Sonner + lucide-react (Poppins + Inter)
+- Backend: FastAPI + Motor (MongoDB)
+- **Auth: NONE** — anonymous per-device session via `X-Session-Id` header (UUID in `localStorage.stylemate_session`)
 - AI: Emergent LLM key → gemini-3-flash-preview (text) + gemini-3.1-flash-image-preview (image)
-- Wardrobe images: base64 in Mongo (MVP scale)
+- Wardrobe images: base64 in Mongo
 
-## Visual Design (current, Feb 2026)
-- **Aesthetic:** Friendly modern Indian e-comm (Myntra / Ajio / Nykaa inspired)
-- **Palette:** White + lavender #F3E8FF + soft purple #E9D5FF + pastel pink #FCE7F3
-- **Brand gradient:** #A855F7 → #EC4899 (purple → pink) used on CTAs and active states
-- **Fonts:** Poppins (display/headings) + Inter (body)
-- **Components:** rounded-full buttons, rounded-2xl/3xl cards, soft purple shadows, emoji-rich pills, colorful icon-headed sections
-- **Animations:** card lift on hover, float for floating cards, fadeUp on scroll
+## Routes (current)
+- `/` — Landing
+- `/stylist` — AI Stylist form + outfit result
+- `/wardrobe` — Wardrobe upload + manage
+- `/chat` — Stylist chatbot
+- `/saved` — Saved outfits
+- `*` — catch-all → redirect to `/`
 
-## Implemented Features
-### Landing (/)
-- Hero: exact heading "Find Your Perfect Outfit with AI", subtitle as specified
-- Large gradient "Generate Outfit" CTA + secondary "How it works"
-- 9 emoji quick chips (Date ❤️, Office 💼, Wedding 👰, Party 🎉, College 🎓, Travel ✈️, Festival 🪔, Gym 💪, Casual 👕)
-- Floating "Outfit Ready" + "AI Stylist" cards, social proof avatars + 5 stars
-- 6 feature cards (Occasion, Weather, Body type, Skin tone, Budget, Wardrobe) with colored icon boxes + emojis
-- 3-step How it Works with connecting line
-- 3 review cards from Indian users (Bengaluru, Mumbai, Pune)
-- 6-question FAQ accordion
-- Big gradient CTA
-- Friendly footer "Made with 💜 in India"
+## Removed in this iteration
+- All authentication (login, register, forgot/reset password, JWT, admin)
+- User profile + onboarding
+- Dashboard
+- Protected routes / AuthContext
+- Backend `/api/auth/*` and `/api/users/me` endpoints
+- Deleted files: Login.jsx, Register.jsx, ForgotPassword.jsx, ResetPassword.jsx, Onboarding.jsx, Dashboard.jsx, Profile.jsx, AuthContext.jsx, ProtectedRoute.jsx, backend/auth.py
 
-### Auth
-- Login, Register, Forgot Password (mocked email → _dev_token), Reset Password
-- All with purple/pink theme, rounded-2xl cards, lucide icons in inputs
-- 3-step Onboarding after register
+## How session works (no-auth design)
+- On first page load, `crypto.randomUUID()` generates a session id, stored in `localStorage.stylemate_session`
+- Axios interceptor sends `X-Session-Id` header on every API request
+- Backend `get_session_id` dependency reads the header (8–128 char check) and uses it as `user_id` for all DB writes
+- Saved outfits + wardrobe + chat persist per-device; clearing localStorage starts a fresh session
 
-### App pages
-- **Dashboard:** "Hi {name} 👋", gradient action cards, profile completion, 4 stat cards, saved outfits, recent generations grid
-- **Stylist:** 8 colorful icon-headed sections (Gender, Occasion, Weather, Body type, Skin tone, Budget, Style, Colours) with emoji selection cards, sticky submit bar
-- **Outfit Card:** Large image + occasion badge + confidence badge, all required fields (top, bottom, shoes, jewelry, hair, makeup, accessories, budget) with emoji labels, styling tips card, **Save** + **Buy Similar** (opens Myntra search) + Share + Delete + Regenerate-image
-- **Wardrobe:** Image upload, 6 category cards with emojis, 8 filter pills (incl. favorites), grid with hover actions
-- **Chat:** Gemini-powered chatbot with 5 emoji quick prompts, typing indicator
-- **Profile:** Editable text fields + colorful selection cards for all profile attributes
-- **AppNavbar:** Pill nav with gradient active state, mobile menu
+## Visual Design (unchanged)
+- Friendly modern Indian e-comm aesthetic (Myntra/Ajio/Nykaa inspired)
+- Palette: white + lavender #F3E8FF + soft purple + pastel pink, brand gradient #A855F7 → #EC4899
+- Fonts: Poppins (display) + Inter (body)
+- Hero: "Find Your Perfect Outfit with AI" + 9 emoji quick chips going directly to /stylist
+- All landing sections retained (Hero, Features, How it Works, Reviews, FAQ, CTA, Footer)
 
-## Testing (iteration 3 — frontend redesign)
-- Backend: untouched, 30/30 still valid from iteration 2
-- Frontend: ~97% pass. All flows working end-to-end. Fixed: budget pill testid collision (regex preserved digits).
+## Testing (iteration 4 — auth removal)
+- Backend: 19/19 pytest passed (health, removed-auth 404s, session header validation, per-session isolation, wardrobe CRUD, stylist AI)
+- Frontend: 100% pass — all CTAs go directly to /stylist, deleted pages redirect to /, app-navbar has only 4 items, session UUID persists across reload
 
-## Deployment
-- Passed deployment_agent health check (CORS via CORS_ORIGINS env, query limits, no hardcoded secrets, supervisor config OK)
+## Production
+- Deployed to https://stylemate-luxury.emergent.host (user manages re-deploys)
+- Preview env at https://stylemate-luxury.preview.emergentagent.com
 
-## Defer-list (next iterations)
+## Notes / Defer-list
 - Google Maps "Local Market" (needs API key)
 - OpenWeather auto-fill (needs API key)
-- Real shopping integrations beyond Myntra (Ajio/Amazon/Flipkart/Meesho)
-- Admin panel
-- Emergent Google Auth
-- Object storage migration for outfit images
-- Real email delivery
-- Dark mode
+- Real shopping integrations beyond Myntra
+- Admin panel removed by request
+- No rate-limit on X-Session-Id — anyone with a known UUID can read that session's data. Acceptable for current MVP (intentional no-auth design); can add per-IP rate limit if abuse appears.
